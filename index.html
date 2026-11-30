@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOODAGE — Sistem Identifikasi Umur Kayu</title>
+    <!-- ============================================================ -->
+    <!-- SUMBER DAYA EKSTERNAL (FONTS, ICONS, & STYLESHEET)           -->
+    <!-- ============================================================ -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ============================================================ -->
+    <!-- 1. VIDEO LATAR BELAKANG AMBIEN & OVERLAY                     -->
+    <!-- ============================================================ -->
+    <!-- Kontainer pemutar video latar belakang -->
+    <div class="video-bg-container">
+        <video id="scrollVideoA" class="bg-video active" autoplay muted playsinline preload="auto">
+            <source src="gambar/kayu.mp4" type="video/mp4">
+        </video>
+        <video id="scrollVideoB" class="bg-video" muted playsinline preload="auto">
+            <source src="gambar/kayu.mp4" type="video/mp4">
+        </video>
+    </div>
+    <!-- Lapisan efek vignette gelap -->
+    <div class="video-overlay-vignette"></div>
+
+    <!-- ============================================================ -->
+    <!-- 2. NAVIGASI UTAMA (HEADER & NAVBAR)                          -->
+    <!-- ============================================================ -->
+    <header class="navbar-wrapper">
+        <nav class="navbar navbar-card">
+            <!-- Efek animasi kilau latar navbar -->
+            <div class="navbar-shimmer-bg"></div>
+
+            <!-- Identitas logo dan judul sistem -->
+            <div class="nav-brand">
+                <div class="brand-logo-circle">
+                    <span class="material-icons-round">center_focus_strong</span>
+                </div>
+                <span class="brand-name text-gradient-gold typewriter-text" data-text="WOODAGE">WOODAGE</span>
+            </div>
+
+            <!-- Tombol menu layar seluler -->
+            <button type="button" class="mobile-toggle" id="menuToggle">
+                <span class="material-icons-round">menu</span>
+            </button>
+
+            <!-- Tautan navigasi menu -->
+            <div class="nav-links" id="navLinks">
+                <a href="#Beranda" class="nav-link typewriter-text" data-text="Beranda">Beranda</a>
+                <a href="#kayu" class="nav-link typewriter-text" data-text="Kayu">Kayu</a>
+                <a href="#Identifikasi" class="nav-link typewriter-text" data-text="Identifikasi">Identifikasi</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- 3. HERO SECTION (BERANDA UTAMA SISTEM)                       -->
+    <!-- ============================================================ -->
+    <main class="hero-section" id="Beranda">
+        <!-- Kontainer utama teks pengantar dan tindakan hero -->
+        <div class="hero-content">
+            <!-- Lencana sub-judul kategori sistem PCD -->
+            <div class="badge-tag">
+                <span class="typewriter-text" data-text="PENGOLAHAN CITRA DIGITAL">PENGOLAHAN CITRA DIGITAL</span>
+            </div>
+
+            <h1 class="hero-title text-gradient-gold typewriter-text"
+                data-text="Hitung Umur Kayu Otomatis<br>Dari Satu Foto.">
+                Hitung Umur Kayu Otomatis<br>Dari Satu Foto.
+            </h1>
+
+            <p class="hero-desc typewriter-text"
+                data-text="Sistem identifikasi umur kayu berbasis web yang mengolah citra penampang kayu menggunakan algoritma pengolahan citra digital untuk menggantikan perhitungan lingkar tahun secara manual.">
+                Sistem identifikasi umur kayu berbasis web yang mengolah citra penampang kayu
+                menggunakan algoritma pengolahan citra digital untuk menggantikan perhitungan lingkar tahun secara
+                manual.
+            </p>
+
+            <!-- Grup tombol tindakan dan daftar jenis kayu -->
+            <div class="hero-action-group">
+                <button type="button" class="btn-gold-primary" id="btnScrollToUpload">
+                    Unggah Citra Penampang
+                </button>
+
+                <!-- Cuplikan nama 5 spesies kayu yang didukung -->
+                <div class="wood-tags-inline">
+                    <span>Jati</span> &bull;
+                    <span>Pinus</span> &bull;
+                    <span>Mahoni</span> &bull;
+                    <span>Sonokeling</span> &bull;
+                    <span>Akasia</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- 4. KATALOG JENIS KAYU (CAROUSEL 3D COVERFLOW)                -->
+    <!-- ============================================================ -->
+    <section class="wood-species-section" id="kayu">
+        <!-- Kartu pembungkus seksi katalog kayu -->
+        <div class="wood-section-card scroll-reveal">
+            <!-- Kontainer penata letak katalog -->
+            <div class="wood-species-container">
+
+                <!-- Header judul seksi katalog kayu -->
+                <div class="wood-header">
+                    <!-- Sisi kiri header: Logo ikon dan judul -->
+                    <div class="wood-header-left">
+                        <div class="section-title-logo">
+                            <span class="material-icons-round">forest</span>
+                        </div>
+                        <h2 class="wood-title text-gradient-gold typewriter-text" data-text="Jenis Kayu yang Dikenali ">
+                            Jenis Kayu yang Dikenali </h2>
+                    </div>
+                    <span class="wood-subtitle typewriter-text" data-text="5 JENIS &bull; KAYU">5 JENIS &bull;
+                        KAYU</span>
+                </div>
+
+                <!-- Wadah utama carousel 3D coverflow jenis kayu -->
+                <div class="wood-carousel-container" id="woodCarouselContainer">
+                    <!-- Panggung perputaran 3D kartu carousel -->
+                    <div class="wood-carousel-stage" id="woodCarouselStage" aria-label="Pilihan Jenis Kayu">
+
+                        <!-- Kartu Spesies 1: Jati (Tectona grandis) -->
+                        <article class="wood-carousel-card" data-index="0" role="group" aria-label="Kayu Jati">
+                            <div class="wood-card-inner">
+                                <!-- Lapisan media foto penampang kayu jati -->
+                                <div class="wood-card-media">
+                                    <img src="gambar/jati.jpeg" alt="Kayu Jati" class="wood-card-img" draggable="false">
+                                    <div class="wood-card-overlay"></div>
+                                </div>
+                                <!-- Lencana nomor urut kartu -->
+                                <div class="wood-card-badge">
+                                    <span class="material-icons-round">verified</span>
+                                    <span>1</span>
+                                </div>
+                                <!-- Informasi nama latin, nama lokal, dan deskripsi manfaat -->
+                                <div class="wood-card-content">
+                                    <span class="wood-card-latin">Tectona grandis</span>
+                                    <h3 class="wood-card-name">Jati</h3>
+                                    <p class="wood-card-desc typewriter-text"
+                                        data-text="Ketahanan tinggi terhadap rayap dan cuaca ekstrem. Sangat ideal untuk furnitur premium, ukiran seni, serta konstruksi perkapalan.">
+                                        Ketahanan tinggi terhadap rayap dan cuaca ekstrem. Sangat ideal untuk
+                                        furnitur premium, ukiran seni, serta konstruksi perkapalan.
+                                    </p>
+                                    <!-- Tag karakteristik keunggulan kayu -->
+                                    <div class="wood-card-tags">
+                                        <span class="wood-mini-tag">Tahan Rayap</span>
+                                        <span class="wood-mini-tag">Furnitur Premium</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Kartu Spesies 2: Pinus (Pinus merkusii) -->
+                        <article class="wood-carousel-card" data-index="1" role="group" aria-label="Kayu Pinus">
+                            <div class="wood-card-inner">
+                                <!-- Lapisan media foto penampang kayu pinus -->
+                                <div class="wood-card-media">
+                                    <img src="gambar/pinus.jpeg" alt="Kayu Pinus" class="wood-card-img"
+                                        draggable="false">
+                                    <div class="wood-card-overlay"></div>
+                                </div>
+                                <!-- Lencana nomor urut kartu -->
+                                <div class="wood-card-badge">
+                                    <span class="material-icons-round">nature</span>
+                                    <span>2</span>
+                                </div>
+                                <!-- Informasi nama latin, nama lokal, dan deskripsi manfaat -->
+                                <div class="wood-card-content">
+                                    <span class="wood-card-latin">Pinus merkusii</span>
+                                    <h3 class="wood-card-name">Pinus</h3>
+                                    <p class="wood-card-desc typewriter-text"
+                                        data-text="Teksturnya ringan dengan warna cerah alami yang mudah diolah. Digunakan untuk bahan kertas, kerajinan tangan, dan furnitur minimalis.">
+                                        Teksturnya ringan dengan warna cerah alami yang mudah diolah. Digunakan
+                                        untuk bahan kertas, kerajinan tangan, dan furnitur minimalis.
+                                    </p>
+                                    <!-- Tag karakteristik keunggulan kayu -->
+                                    <div class="wood-card-tags">
+                                        <span class="wood-mini-tag">Mudah Diolah</span>
+                                        <span class="wood-mini-tag">Minimalis</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Kartu Spesies 3: Mahoni (Swietenia mahagoni) -->
+                        <article class="wood-carousel-card" data-index="2" role="group" aria-label="Kayu Mahoni">
+                            <div class="wood-card-inner">
+                                <!-- Lapisan media foto penampang kayu mahoni -->
+                                <div class="wood-card-media">
+                                    <img src="gambar/mahoni.jpeg" alt="Kayu Mahoni" class="wood-card-img"
+                                        draggable="false">
+                                    <div class="wood-card-overlay"></div>
+                                </div>
+                                <!-- Lencana nomor urut kartu -->
+                                <div class="wood-card-badge">
+                                    <span class="material-icons-round">auto_awesome</span>
+                                    <span>3</span>
+                                </div>
+                                <!-- Informasi nama latin, nama lokal, dan deskripsi manfaat -->
+                                <div class="wood-card-content">
+                                    <span class="wood-card-latin">Swietenia mahagoni</span>
+                                    <h3 class="wood-card-name">Mahoni</h3>
+                                    <p class="wood-card-desc typewriter-text"
+                                        data-text="Serat halus dan kestabilan dimensi tinggi tanpa mudah menyusut. Sangat populer untuk alat musik, interior mewah, dan instrumen presisi.">
+                                        Serat halus dan kestabilan dimensi tinggi tanpa mudah menyusut. Sangat
+                                        populer untuk alat musik, interior mewah, dan instrumen presisi.
+                                    </p>
+                                    <!-- Tag karakteristik keunggulan kayu -->
+                                    <div class="wood-card-tags">
+                                        <span class="wood-mini-tag">Alat Musik</span>
+                                        <span class="wood-mini-tag">Serat Halus</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Kartu Spesies 4: Sonokeling (Dalbergia latifolia) -->
+                        <article class="wood-carousel-card" data-index="3" role="group" aria-label="Kayu Sonokeling">
+                            <div class="wood-card-inner">
+                                <!-- Lapisan media foto penampang kayu sonokeling -->
+                                <div class="wood-card-media">
+                                    <img src="gambar/sonokeling.jpeg" alt="Kayu Sonokeling" class="wood-card-img"
+                                        draggable="false">
+                                    <div class="wood-card-overlay"></div>
+                                </div>
+                                <!-- Lencana nomor urut kartu -->
+                                <div class="wood-card-badge">
+                                    <span class="material-icons-round">diamond</span>
+                                    <span>4</span>
+                                </div>
+                                <!-- Informasi nama latin, nama lokal, dan deskripsi manfaat -->
+                                <div class="wood-card-content">
+                                    <span class="wood-card-latin">Dalbergia latifolia</span>
+                                    <h3 class="wood-card-name">Sonokeling</h3>
+                                    <p class="wood-card-desc typewriter-text"
+                                        data-text="Sangat keras dan memiliki warna alami gelap keunguan yang mewah. Diandalkan untuk instrumen musik berkelas, dan karya seni tinggi.">
+                                        Sangat keras dan memiliki warna alami gelap keunguan yang mewah. Diandalkan
+                                        untuk instrumen musik berkelas, dan karya seni tinggi.
+                                    </p>
+                                    <!-- Tag karakteristik keunggulan kayu -->
+                                    <div class="wood-card-tags">
+                                        <span class="wood-mini-tag">Sangat Keras</span>
+                                        <span class="wood-mini-tag">Corak Gelap</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Kartu Spesies 5: Akasia (Acacia mangium) -->
+                        <article class="wood-carousel-card" data-index="4" role="group" aria-label="Kayu Akasia">
+                            <div class="wood-card-inner">
+                                <!-- Lapisan media foto penampang kayu akasia -->
+                                <div class="wood-card-media">
+                                    <img src="gambar/akasia.jpeg" alt="Kayu Akasia" class="wood-card-img"
+                                        draggable="false">
+                                    <div class="wood-card-overlay"></div>
+                                </div>
+                                <!-- Lencana nomor urut kartu -->
+                                <div class="wood-card-badge">
+                                    <span class="material-icons-round">shield</span>
+                                    <span>5</span>
+                                </div>
+                                <!-- Informasi nama latin, nama lokal, dan deskripsi manfaat -->
+                                <div class="wood-card-content">
+                                    <span class="wood-card-latin">Acacia mangium</span>
+                                    <h3 class="wood-card-name">Akasia</h3>
+                                    <p class="wood-card-desc typewriter-text"
+                                        data-text="Cepat tumbuh dengan kerapatan kayu yang kokoh dan awet. Dimanfaatkan untuk industri kertas, dan bahan konstruksi bangunan.">
+                                        Cepat tumbuh dengan kerapatan kayu yang kokoh dan awet. Dimanfaatkan
+                                        untuk industri kertas, dan bahan konstruksi bangunan.
+                                    </p>
+                                    <!-- Tag karakteristik keunggulan kayu -->
+                                    <div class="wood-card-tags">
+                                        <span class="wood-mini-tag">Konstruksi</span>
+                                        <span class="wood-mini-tag">Outdoor</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- Bilah tombol dan indikator kontrol navigasi carousel -->
+                    <div class="wood-carousel-controls">
+                        <button type="button" class="carousel-arrow-btn" id="woodCarouselPrev"
+                            aria-label="Geser ke Kiri">
+                            <span class="material-icons-round">arrow_back</span>
+                        </button>
+
+                        <!-- Indikator titik (dots) posisi kartu aktif -->
+                        <div class="carousel-dots-pill" id="woodCarouselDots" role="tablist"
+                            aria-label="Navigasi Kartu">
+                            <button type="button" class="carousel-dot-item active" data-index="0"
+                                aria-label="Kartu 1 (Jati)"></button>
+                            <button type="button" class="carousel-dot-item" data-index="1"
+                                aria-label="Kartu 2 (Pinus)"></button>
+                            <button type="button" class="carousel-dot-item" data-index="2"
+                                aria-label="Kartu 3 (Mahoni)"></button>
+                            <button type="button" class="carousel-dot-item" data-index="3"
+                                aria-label="Kartu 4 (Sonokeling)"></button>
+                            <button type="button" class="carousel-dot-item" data-index="4"
+                                aria-label="Kartu 5 (Akasia)"></button>
+                        </div>
+
+                        <button type="button" class="carousel-arrow-btn" id="woodCarouselNext"
+                            aria-label="Geser ke Kanan">
+                            <span class="material-icons-round">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- Petunjuk gestur geser sentuh layar / mouse drag -->
+                    <div class="wood-carousel-gesture-hint">
+                        <span class="material-icons-round">swipe</span>
+                        <span>Geser kartu ke kanan atau kiri</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ============================================================ -->
+    <!-- 5. KONSOL IDENTIFIKASI UMUR KAYU                             -->
+    <!-- ============================================================ -->
+    <section class="console-section" id="Identifikasi">
+        <!-- Kartu kontainer utama konsol identifikasi -->
+        <div class="console-main-card scroll-reveal">
+
+            <!-- Blok judul dan sub-judul konsol identifikasi -->
+            <div class="console-header-block">
+                <div class="console-header-top">
+                    <!-- Ikon logo judul konsol -->
+                    <div class="console-header-left">
+                        <div class="section-title-logo">
+                            <span class="material-icons-round">document_scanner</span>
+                        </div>
+                        <h2 class="console-title text-gradient-gold typewriter-text"
+                            data-text="Identifikasi Umur Kayu ">
+                            Identifikasi Umur Kayu </h2>
+                    </div>
+                    <span class="console-subtitle typewriter-text" data-text="ANALISIS CITRA &bull; DIGITAL">ANALISIS
+                        CITRA &bull; DIGITAL</span>
+                </div>
+            </div>
+
+            <!-- Grid penata letak panel masukan, tahapan PCD, dan hasil kalkulasi -->
+            <div class="console-grid-wrapper">
+
+                <!-- ============================================================ -->
+                <!-- PANEL A: KONTROL UNGGAH CITRA & PILIHAN JENIS KAYU           -->
+                <!-- ============================================================ -->
+                <!-- Kartu panel input citra dan pilihan jenis kayu -->
+                <div class="control-card scroll-reveal">
+                    <!-- Header kartu input -->
+                    <div class="card-header">
+                        <span class="card-title-sub typewriter-text" data-text="INPUT CITRA">INPUT CITRA</span>
+                        <span class="card-badge">01</span>
+                    </div>
+
+                    <!-- Area dropzone unggah berkas citra penampang kayu -->
+                    <div class="upload-dropzone" id="dropzone">
+                        <input type="file" id="inputImage" accept=".png, .jpg, .jpeg, image/png, image/jpeg" hidden>
+
+                        <!-- Tampilan awal dropzone sebelum berkas citra dipilih -->
+                        <div class="dropzone-default" id="dropzoneDefault">
+                            <div class="upload-icon-circle">
+                                <span class="material-icons-round">add</span>
+                            </div>
+                            <p class="upload-title" id="dropzoneTitle">Pilih citra penampang</p>
+                            <p class="upload-subtitle" id="dropzoneSubtitle">PNG / JPG &bull; maks 8 MB</p>
+                        </div>
+
+                        <!-- Tampilan pratinjau citra yang berhasil dipilih -->
+                        <div class="dropzone-preview" id="dropzonePreview" style="display: none;">
+                            <!-- Pembungkus elemen citra pratinjau dan tombol ganti -->
+                            <div class="preview-img-container">
+                                <img src="" alt="Preview Citra" id="previewImage" class="preview-img">
+                                <div class="preview-overlay-btn">
+                                    <span class="material-icons-round">cached</span>
+                                    <span>Ganti Citra</span>
+                                </div>
+                            </div>
+                            <p class="preview-file-name" id="previewFileName">gambar.jpg</p>
+                            <p class="preview-file-size" id="previewFileSize">2.4 MB</p>
+                        </div>
+                    </div>
+
+                    <!-- Kelompok pilihan tombol spesies kayu (5 jenis) -->
+                    <div class="wood-selection-group">
+                        <span class="selection-label">KAYU</span>
+                        <div class="wood-pills" id="woodPills">
+                            <button type="button" class="wood-pill active" data-wood="Jati">Jati</button>
+                            <button type="button" class="wood-pill" data-wood="Pinus">Pinus</button>
+                            <button type="button" class="wood-pill" data-wood="Mahoni">Mahoni</button>
+                            <button type="button" class="wood-pill" data-wood="Sonokeling">Sonokeling</button>
+                            <button type="button" class="wood-pill" data-wood="Akasia">Akasia</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-process-gold" id="btnProcessImage">
+                        Proses citra
+                    </button>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- PANEL B: VISUALISASI 8 TAHAPAN PENGOLAHAN CITRA DIGITAL      -->
+                <!-- ============================================================ -->
+                <!-- Kontainer kartu visualisasi tahapan pengolahan citra digital -->
+                <div class="process-card-container scroll-reveal">
+                    <!-- Header indikator progres tahapan PCD -->
+                    <div class="process-header">
+                        <span class="process-title typewriter-text" data-text="VISUALISASI 8 TAHAPAN PCD">VISUALISASI 8
+                            TAHAPAN PCD</span>
+                        <span class="process-counter typewriter-text" data-text="8 / 8 TAHAPAN">8 / 8 TAHAPAN</span>
+                    </div>
+
+                    <!-- Grid penampil 8 kartu tahapan pengolahan citra digital -->
+                    <div class="process-grid">
+                        <!-- Tahap 01: Konversi Citra Abu-abu (Grayscale) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Grayscale" class="step-img-result" id="imgStep1">
+                                <span class="step-code">01</span>
+                            </div>
+                            <span class="step-label">Grayscale</span>
+                        </div>
+                        <!-- Tahap 02: Reduksi Derau (Gaussian Blur) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Gaussian Blur" class="step-img-result" id="imgStep2">
+                                <span class="step-code">02</span>
+                            </div>
+                            <span class="step-label">Gaussian Blur</span>
+                        </div>
+                        <!-- Tahap 03: Pengambangan Citra (Threshold Otsu) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Threshold Otsu" class="step-img-result" id="imgStep3">
+                                <span class="step-code">03</span>
+                            </div>
+                            <span class="step-label">Threshold Otsu</span>
+                        </div>
+                        <!-- Tahap 04: Deteksi Kontur Batas Luar (Contour Detection) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Contour Detection" class="step-img-result" id="imgStep4">
+                                <span class="step-code">04</span>
+                            </div>
+                            <span class="step-label">Contour Detection</span>
+                        </div>
+                        <!-- Tahap 05: Masking Isolasi Penampang Kayu (Image Masking) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Image Masking" class="step-img-result" id="imgStep5">
+                                <span class="step-code">05</span>
+                            </div>
+                            <span class="step-label">Image Masking</span>
+                        </div>
+                        <!-- Tahap 06: Penentuan Titik Tengah Empulur (Centroid) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Centroid" class="step-img-result" id="imgStep6">
+                                <span class="step-code">06</span>
+                            </div>
+                            <span class="step-label">Centroid</span>
+                        </div>
+                        <!-- Tahap 07: Deteksi Tepi Lingkar (Sobel Edge Detection) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Sobel" class="step-img-result" id="imgStep7">
+                                <span class="step-code">07</span>
+                            </div>
+                            <span class="step-label">Sobel</span>
+                        </div>
+                        <!-- Tahap 08: Pemindaian Garis Radial & Penghitungan Lingkar (Multi-Scanning 12 Arah) -->
+                        <div class="step-card">
+                            <div class="step-preview-box">
+                                <img src="" alt="Multi-Scanning" class="step-img-result" id="imgStep8">
+                                <span class="step-code">08</span>
+                            </div>
+                            <span class="step-label">Multi-Scanning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================================ -->
+                <!-- PANEL C: KARTU ESTIMASI HASIL IDENTIFIKASI UMUR KAYU         -->
+                <!-- ============================================================ -->
+                <!-- Kartu kontainer hasil estimasi umur kayu -->
+                <div class="result-section-card wide-result-card" id="resultSection" style="display: none;">
+                    <!-- Header kartu hasil identifikasi -->
+                    <div class="result-card-header">
+                        <div class="result-header-left">
+                            <div class="section-title-logo result-title-logo">
+                                <span class="material-icons-round">timeline</span>
+                            </div>
+                            <h2 class="result-card-title text-gradient-gold typewriter-text" id="resultCardTitle" data-text="Estimasi Hasil Identifikasi Umur Kayu">
+                                Estimasi Hasil Identifikasi Umur Kayu
+                            </h2>
+                        </div>
+                        <div class="result-header-right">
+                            <span class="result-status-pill">
+                                <span class="status-dot-pulse"></span>
+                                <span class="typewriter-text" id="resultStatusPillText" data-text="ANALISIS SELESAI">ANALISIS SELESAI</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Grid tata letak hasil utama (kiri) dan metrik detail (kanan) -->
+                    <div class="result-card-body-grid">
+                        <!-- Kolom kiri: Kotak tampilan angka estimasi umur utama -->
+                        <div class="result-col-primary">
+                            <div class="result-main-box">
+                                <span class="result-badge-label typewriter-text" id="resultMainBadge" data-text="ESTIMASI HASIL UTAMA">ESTIMASI HASIL UTAMA</span>
+                                <!-- Tampilan angka umur kayu dalam satuan tahun -->
+                                <div class="result-age-display">
+                                    <span class="result-age-number" id="resultAgeValue">-</span>
+                                    <span class="result-age-unit">Tahun</span>
+                                </div>
+                                <p class="result-status-text typewriter-text" id="resultMainStatus" data-text="Umur Kayu Teridentifikasi">Umur Kayu Teridentifikasi</p>
+                            </div>
+                        </div>
+
+                        <!-- Kolom kanan: Grid metrik detail hasil pengujian -->
+                        <div class="result-col-content">
+                            <div class="result-metrics-grid">
+                                <!-- Metrik 1: ID Identifikasi Database -->
+                                <div class="metric-card">
+                                    <span class="metric-icon material-icons-round">tag</span>
+                                    <div class="metric-info">
+                                        <span class="metric-label">ID Identifikasi</span>
+                                        <span class="metric-value text-gold typewriter-text" id="resultDbId">#--</span>
+                                    </div>
+                                </div>
+                                <!-- Metrik 2: Spesies Kayu -->
+                                <div class="metric-card">
+                                    <span class="metric-icon material-icons-round">category</span>
+                                    <div class="metric-info">
+                                        <span class="metric-label">Spesies Kayu</span>
+                                        <span class="metric-value text-gold typewriter-text" id="resultWoodSpecies">-</span>
+                                    </div>
+                                </div>
+                                <!-- Metrik 3: Lingkar Terdeteksi -->
+                                <div class="metric-card">
+                                    <span class="metric-icon material-icons-round">radio_button_checked</span>
+                                    <div class="metric-info">
+                                        <span class="metric-label">Lingkar Terdeteksi</span>
+                                        <span class="metric-value text-gold typewriter-text" id="resultRingCount">-</span>
+                                    </div>
+                                </div>
+                                <!-- Metrik 4: Waktu Pemrosesan OpenCV -->
+                                <div class="metric-card">
+                                    <span class="metric-icon material-icons-round">speed</span>
+                                    <div class="metric-info">
+                                        <span class="metric-label">Waktu Pemrosesan</span>
+                                        <span class="metric-value text-gold typewriter-text" id="resultProcessingTime">-</span>
+                                    </div>
+                                </div>
+                                <!-- Metrik 5: Waktu Pengujian / Timestamp -->
+                                <div class="metric-card metric-card-full">
+                                    <span class="metric-icon material-icons-round">schedule</span>
+                                    <div class="metric-info">
+                                        <span class="metric-label">Waktu Pengujian</span>
+                                        <span class="metric-value detail-timestamp text-gold typewriter-text" id="resultTimestamp">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner Kesimpulan Analisis Dendrokronologi (Full-Width) -->
+                    <div class="result-summary-banner">
+                        <div class="summary-banner-icon">
+                            <span class="material-icons-round">psychology</span>
+                        </div>
+                        <div class="summary-banner-content">
+                            <div class="summary-banner-header">
+                                <span class="summary-badge-tag typewriter-text" id="summaryBannerTag" data-text="KESIMPULAN ANALISIS DENDROKRONOLOGI">KESIMPULAN ANALISIS DENDROKRONOLOGI</span>
+                            </div>
+                            <p class="summary-banner-text typewriter-text" id="summaryBannerText">
+                                Berdasarkan metode dendrokronologi, formasi satu lingkaran tahun mencerminkan satu siklus pertumbuhan pohon. Terdeteksinya <strong id="teoriLingkar">-</strong> garis lingkar tahun pada penampang kayu <strong id="teoriSpesies">-</strong> ini menghasilkan estimasi umur pertumbuhan pohon mencapai <strong id="teoriUmur">-</strong> tahun.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================================ -->
+    <!-- 6. FOOTER HALAMAN & INFORMASI HAK CIPTA                      -->
+    <!-- ============================================================ -->
+    <footer class="site-footer scroll-reveal">
+        <!-- Kontainer pembagi footer kiri dan kanan -->
+        <div class="footer-container">
+            <!-- Kolom kiri: Informasi hak cipta -->
+            <div class="footer-left">
+                <p class="typewriter-text" data-text="&copy; 2026 WOODAGE. All Rights Reserved.">&copy; 2026
+                    WOODAGE. All Rights Reserved.</p>
+            </div>
+
+            <!-- Kolom kanan: Tautan email kontak pengembang -->
+            <div class="footer-right">
+                <span class="footer-label typewriter-text" data-text="Hubungi Kami:">Hubungi Kami:</span>
+                <a href="mailto:kontak@woodage.com" class="footer-email-link">
+                    <svg class="email-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18"
+                        height="18" fill="currentColor">
+                        <path
+                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    <span>reggylinoaditona.pm@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- 7. MODAL DIALOG (VALIDASI FORMAT BERKAS & PERINGATAN)        -->
+    <!-- ============================================================ -->
+    <!-- Overlay latar belakang gelap modal -->
+    <div class="modal-overlay" id="modalFormatError" aria-hidden="true">
+        <!-- Kartu kontainer dialog modal popup -->
+        <div class="modal-card">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Tutup Popup">
+                <span class="material-icons-round">close</span>
+            </button>
+
+            <!-- Pembungkus ikon peringatan dengan efek glow -->
+            <div class="modal-icon-wrapper">
+                <div class="modal-icon-glow"></div>
+                <div class="modal-icon-circle">
+                    <span class="material-icons-round">warning_amber</span>
+                </div>
+            </div>
+
+            <!-- Area konten teks judul, pesan error, dan lencana informasi format -->
+            <div class="modal-content">
+                <h3 class="modal-title" id="modalTitle">Format File Tidak Sesuai</h3>
+                <p class="modal-message" id="modalMessage">
+                    Citra penampang yang Anda pilih tidak didukung. Harap unggah file dengan format
+                    <strong>.JPG</strong>, <strong>.JPEG</strong>, atau <strong>.PNG</strong>.
+                </p>
+                <!-- Lencana info format file yang didukung -->
+                <div class="modal-info-badge" id="modalInfoBadge">
+                    <span class="material-icons-round" id="modalInfoIcon">info</span>
+                    <span id="modalInfoText">Format yang didukung: JPG, JPEG, PNG (Maks 8 MB)</span>
+                </div>
+            </div>
+
+            <!-- Tombol aksi konfirmasi popup -->
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-action" id="modalActionBtn">
+                    Mengerti & Pilih Ulang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 8. PEMUATAN SKRIP LOGIKA JAVASCRIPT                          -->
+    <!-- ============================================================ -->
+    <script src="script.js"></script>
+</body>
+
+</html>

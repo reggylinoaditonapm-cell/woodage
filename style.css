@@ -1,0 +1,2641 @@
+/* ============================================================ */
+/* 1. RESET GLOBAL & VARIABEL TEMA WARNA (:root)                */
+/* ============================================================ */
+/* Pengaturan dasar elemen akar dokumen HTML */
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+}
+
+/* Reset margin, padding, dan kalkulasi ukuran box universal */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Variabel tema warna global (palet gelap & aksen emas) */
+:root {
+    --bg-dark: #120e0b;
+    --gold-primary: #f3b664;
+    --gold-dark: #d49142;
+    --gold-text: #e6a15c;
+    --text-main: #f5eedc;
+    --text-muted: #b0a494;
+    --border-color: rgba(212, 145, 66, 0.25);
+}
+
+/* Pengaturan tata letak dan tipografi tubuh utama halaman */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: transparent;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ============================================================ */
+/* 2. NAVIGASI UTAMA (HEADER & NAVBAR)                          */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* STRUKTUR BILAH NAVIGASI & KARTU KACA                         */
+/* ------------------------------------------------------------ */
+/* Pembungkus bilah navigasi dengan efek sticky di bagian atas */
+.navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 80px 10px 80px;
+    transition: all 0.3s ease;
+}
+
+/* Kontainer persegi panjang bilah navigasi */
+.navbar-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(22, 16, 11, 0.45) 0%, rgba(13, 9, 6, 0.65) 100%);
+    border: 1px solid rgba(243, 182, 100, 0.25);
+    border-radius: 18px;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.2),
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(243, 182, 100, 0.08);
+    overflow: visible;
+    animation: borderGlowPulse 8s ease-in-out infinite;
+    z-index: 1000;
+}
+
+/* ------------------------------------------------------------ */
+/* EFEK KILAU ANIMASI LATAR NAVBAR (SHIMMER)                    */
+/* ------------------------------------------------------------ */
+/* Wadah efek kilau latar belakang bilah navigasi */
+.navbar-shimmer-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Lapisan kilau bergerak latar belakang navigasi */
+.navbar-shimmer-bg::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -150%;
+    width: 250%;
+    height: 220%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(255, 230, 180, 0.03) 42%,
+            rgba(255, 245, 215, 0.22) 48%,
+            rgba(243, 182, 100, 0.45) 50%,
+            rgba(255, 245, 215, 0.22) 52%,
+            rgba(255, 230, 180, 0.03) 58%,
+            transparent 65%,
+            transparent 100%);
+    transform: rotate(-18deg);
+    pointer-events: none;
+    opacity: 0.9;
+    animation: berkilauSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 0.5s;
+}
+
+/* Aksen kilau sudut bilah navigasi */
+.navbar-card::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 28px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 8px 3px rgba(243, 182, 100, 0.9),
+        0 0 18px 5px rgba(212, 145, 66, 0.6);
+    pointer-events: none;
+    z-index: 2;
+    animation: sparkleTwinkle 4s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+/* Pembungkus identitas merek (logo dan nama sistem) */
+.nav-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ------------------------------------------------------------ */
+/* IDENTITAS LOGO & BRANDING SISTEM (WOOD_AGE)                  */
+/* ------------------------------------------------------------ */
+/* Lingkaran logo aplikasi bertema kayu */
+.brand-logo-circle {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f3b664 0%, #c67d2e 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(212, 145, 66, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #120e0b;
+}
+
+/* Tipografi nama sistem WOOD_AGE */
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+/* Kelompok tautan menu navigasi desktop */
+.nav-links {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 36px;
+}
+
+/* Tautan menu navigasi desktop individual */
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Efek sorotan warna emas saat tautan navigasi diarahkan kursor */
+.nav-link:hover {
+    color: var(--gold-primary);
+}
+
+/* ------------------------------------------------------------ */
+/* MENU RESPONSISF PERANGKAT BERGERAK (MOBILE TOGGLE & DRAWER)  */
+/* ------------------------------------------------------------ */
+
+/* Tombol hamburger menu untuk tampilan mobile */
+.mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--gold-primary);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Ukuran ikon pada tombol hamburger mobile */
+.mobile-toggle span {
+    font-size: 28px;
+    pointer-events: none;
+}
+
+/* Animasi menu dropdown perangkat bergerak */
+@keyframes mobileMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Penyesuaian tata letak menu perangkat bergerak */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian bantalan wrapper navbar pada layar mobile */
+    .navbar-wrapper {
+        padding: 12px 16px 10px 16px;
+    }
+
+    /* Penyesuaian kontainer kartu navbar mobile */
+    .navbar-card {
+        position: relative;
+        overflow: visible !important;
+    }
+
+    /* Penyesuaian ukuran lingkaran logo pada navbar mobile */
+    .brand-logo-circle {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Penyesuaian ukuran ikon di dalam logo navbar mobile */
+    .brand-logo-circle span {
+        font-size: 18px;
+    }
+
+    /* Penyesuaian ukuran teks merek WOOD_AGE pada mobile */
+    .brand-name {
+        font-size: 18px;
+    }
+
+    /* Tombol toggle hamburger menu pada layar mobile */
+    .mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    /* Efek interaktif tombol hamburger saat ditekan atau disentuh */
+    .mobile-toggle:active {
+        transform: scale(0.92);
+        background: rgba(243, 182, 100, 0.15);
+    }
+
+    /* Kontainer menu dropdown mobile (tersembunyi secara default) */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: linear-gradient(160deg, rgba(26, 18, 13, 0.98) 0%, rgba(14, 10, 7, 0.98) 100%);
+        border: 1px solid rgba(243, 182, 100, 0.35);
+        border-radius: 18px;
+        padding: 14px 16px;
+        gap: 8px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(243, 182, 100, 0.15);
+        z-index: 99999;
+        box-sizing: border-box;
+    }
+
+    /* Menu navigasi mobile saat status aktif (terbuka / ditampilkan) */
+    .nav-links.active {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        animation: mobileMenuFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Tautan item navigasi individual di dalam menu mobile */
+    .nav-link {
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+        padding: 12px 16px;
+        color: var(--text-main);
+        border-radius: 10px;
+        border-bottom: 1px solid rgba(212, 145, 66, 0.12);
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Menghilangkan garis pemisah bawah pada tautan navigasi terakhir */
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    /* Efek interaktif hover dan tap pada tautan menu mobile */
+    .nav-link:hover,
+    .nav-link:active {
+        background: rgba(243, 182, 100, 0.15);
+        color: var(--gold-primary);
+    }
+}
+
+/* ============================================================ */
+/* 3. HERO SECTION (BERANDA UTAMA SISTEM)                       */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* TATA LETAK & KONTEN HERO BERANDA                             */
+/* ------------------------------------------------------------ */
+/* Kontainer utama seksi hero beranda sistem */
+.hero-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 80px 100px 80px;
+    display: flex;
+    align-items: center;
+}
+
+/* Pembungkus teks judul, deskripsi, dan tombol aksi */
+.hero-content {
+    max-width: 900px;
+}
+
+/* Lencana penanda kategori teknologi AI */
+.badge-tag {
+    display: block;
+    width: fit-content;
+    padding: 8px 18px;
+    background: rgba(212, 145, 66, 0.08);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold-text);
+    margin-bottom: 24px;
+}
+
+/* ------------------------------------------------------------ */
+/* TIPOGRAFI TEKS JUDUL & GRADASI EMAS (GOLD SHIMMER)           */
+/* ------------------------------------------------------------ */
+/* Efek teks tipografi gradasi emas berkilau */
+.text-gradient-gold {
+    background: linear-gradient(120deg,
+            #fce4c4 0%,
+            #f3b664 22%,
+            #ffffff 45%,
+            #fce4c4 55%,
+            #d49142 78%,
+            #fce4c4 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: goldTextShimmer 6.5s ease-in-out infinite;
+}
+
+/* Tipografi judul utama pengantar sistem */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 32px;
+}
+
+/* Paragraf deskripsi ringkasan fungsi sistem */
+.hero-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 44px;
+    max-width: 700px;
+}
+
+/* Wadah tombol aksi cepat dan daftar jenis kayu */
+.hero-action-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+/* Tombol aksi utama (Mulai Identifikasi) */
+.btn-gold-primary {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    color: #120e0b;
+    border: none;
+    padding: 18px 34px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(212, 145, 66, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek melayang saat tombol utama disorot kursor */
+.btn-gold-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(212, 145, 66, 0.45);
+}
+
+/* Teks informasi spesimen kayu yang didukung */
+.wood-tags-inline {
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+/* Penekanan teks nama spesimen kayu */
+.wood-tags-inline span {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------ */
+/* PENYESUAIAN RESPONSISF HERO PADA LAYAR MOBILE                */
+/* ------------------------------------------------------------ */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian ruang padding hero pada layar mobile */
+    .hero-section {
+        padding: 40px 20px 60px 20px;
+    }
+
+    /* Penyesuaian ukuran font judul hero pada layar mobile */
+    .hero-title {
+        font-size: 38px;
+    }
+}
+
+/* ============================================================ */
+/* 4. KATALOG JENIS KAYU (CAROUSEL 3D COVERFLOW)                */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* KARTU PEMBUNGKUS & TATA LETAK KATALOG                        */
+/* ------------------------------------------------------------ */
+/* Kontainer utama seksi katalog spesies kayu */
+.wood-species-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 80px 100px 80px;
+}
+
+/* Pembungkus lebar maksimal konten katalog */
+.wood-species-container {
+    width: 100%;
+}
+
+/* ------------------------------------------------------------ */
+/* HEADER SEKSI & JUDUL KATALOG KAYU                            */
+/* ------------------------------------------------------------ */
+/* Baris header judul dan subtitle katalog kayu */
+.wood-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(212, 145, 66, 0.1);
+    padding-bottom: 20px;
+    gap: 16px;
+}
+
+/* Kelompok elemen sebelah kiri header katalog */
+.wood-header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Tipografi judul utama katalog jenis kayu */
+.wood-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.2;
+    display: inline-block;
+}
+
+/* Subjudul monospace spesifikasi katalog kayu */
+.wood-subtitle {
+    font-size: 14px;
+    font-family: monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------ */
+/* PANGGUNG 3D COVERFLOW & PERSPEKTIF CAROUSEL                  */
+/* ------------------------------------------------------------ */
+/* Wadah panggung carousel 3D coverflow */
+.wood-carousel-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 15px 0;
+    overflow: visible;
+}
+
+/* Panggung 3D dengan perspektif kedalaman interaktif */
+.wood-carousel-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1260px;
+    height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+    perspective-origin: 50% 50%;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+/* Kursor tangan menggenggam saat carousel digeser */
+.wood-carousel-stage.is-dragging {
+    cursor: grabbing;
+}
+
+/* Menonaktifkan animasi transisi saat digeser pengguna */
+.wood-carousel-stage.is-dragging .wood-carousel-card {
+    transition: none !important;
+}
+
+/* ------------------------------------------------------------ */
+/* STRUKTUR KARTU SPESIES (MEDIA, BADGE, DESKRIPSI, & TAGS)     */
+/* ------------------------------------------------------------ */
+/* Kartu 3D coverflow spesimen kayu */
+.wood-carousel-card {
+    position: absolute;
+    width: 330px;
+    height: 485px;
+    border-radius: 40px;
+    overflow: hidden;
+    will-change: transform, opacity, filter, box-shadow;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center center;
+}
+
+/* Efek visual kartu samping saat disorot kursor */
+.wood-carousel-card:not(.is-active):hover {
+    filter: brightness(0.92) !important;
+    opacity: 0.95 !important;
+    cursor: pointer;
+}
+
+/* Lapisan dalam kartu kaca dengan batas emas */
+.wood-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 1.5px solid rgba(243, 182, 100, 0.32);
+    background: #140f0c;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 24px;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.3),
+        0 20px 45px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Penegasan batas emas dan bayangan pada kartu aktif tengah */
+.wood-carousel-card.is-active .wood-card-inner {
+    border-color: rgba(243, 182, 100, 0.7);
+    box-shadow: inset 0 1px 2px rgba(255, 240, 210, 0.4),
+        0 32px 75px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(243, 182, 100, 0.22);
+}
+
+/* Wadah media latar belakang potongan kayu */
+.wood-card-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Gambar serat kayu beresolusi tinggi */
+.wood-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* Efek pembesaran halus pada gambar kartu aktif */
+.wood-carousel-card.is-active .wood-card-img {
+    transform: scale(1.05);
+}
+
+/* Lapisan gradasi gelap untuk keterbacaan teks */
+.wood-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(14, 10, 7, 0.45) 0%,
+            rgba(14, 10, 7, 0.08) 32%,
+            rgba(14, 10, 7, 0.68) 64%,
+            rgba(10, 7, 5, 0.96) 100%);
+    pointer-events: none;
+}
+
+/* Lencana status kayu lokal Indonesia */
+.wood-card-badge {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(18, 14, 10, 0.72);
+    border: 1px solid rgba(243, 182, 100, 0.4);
+    color: var(--gold-primary);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Ikon simbol di dalam lencana status */
+.wood-card-badge .material-icons-round {
+    font-size: 14px;
+    color: var(--gold-primary);
+}
+
+/* Wadah teks taksonomi dan deskripsi kayu */
+.wood-card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+}
+
+/* Nama binomial botani kayu (huruf miring) */
+.wood-card-latin {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold-primary);
+    letter-spacing: 0.6px;
+}
+
+/* Nama lokal spesimen kayu Indonesia */
+.wood-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* Paragraf ringkasan karakteristik dan penggunaan kayu */
+.wood-card-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--gold-text);
+    margin-top: 4px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Pembungkus tag karakteristik fisik kayu */
+.wood-card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* Tag miniatur spesifikasi kayu (densitas, serat) */
+.wood-mini-tag {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 11px;
+    color: #f5eedc;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* Efek lapisan kilau sweep diagonal pada kartu */
+.wood-card-inner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 250%;
+    height: 200%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            transparent 40%,
+            rgba(255, 245, 215, 0.15) 50%,
+            rgba(243, 182, 100, 0.28) 51%,
+            rgba(255, 245, 215, 0.15) 52%,
+            transparent 62%,
+            transparent 100%);
+    transform: rotate(-18deg);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Animasi kilau aktif saat kartu berada di tengah */
+.wood-carousel-card.is-active .wood-card-inner::after {
+    opacity: 1;
+    animation: berkilauSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ------------------------------------------------------------ */
+/* KONTROL NAVIGASI TOMBOL PANAH & INDIKATOR TITIK (DOTS)       */
+/* ------------------------------------------------------------ */
+/* Wadah kontrol navigasi panah dan indikator titik */
+.wood-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    z-index: 20;
+    position: relative;
+}
+
+/* Tombol panah navigasi kiri dan kanan */
+.carousel-arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 19, 13, 0.75);
+    border: 1px solid rgba(243, 182, 100, 0.35);
+    color: var(--gold-primary);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.2, 1, 0.3, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Efek melayang tombol navigasi saat disorot */
+.carousel-arrow-btn:hover {
+    background: rgba(243, 182, 100, 0.28);
+    border-color: var(--gold-primary);
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(243, 182, 100, 0.3);
+}
+
+/* Efek penekanan tombol navigasi saat diklik */
+.carousel-arrow-btn:active {
+    transform: scale(0.95);
+}
+
+/* Wadah pil penampung indikator titik slide */
+.carousel-dots-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(38, 30, 24, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Titik navigasi slide individual */
+.carousel-dot-item {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* Efek pembesaran titik saat disorot */
+.carousel-dot-item:hover {
+    background: rgba(255, 255, 255, 0.75);
+    transform: scale(1.2);
+}
+
+/* Bentuk lonjong memanjang untuk titik slide aktif */
+.carousel-dot-item.active {
+    width: 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.85),
+        0 0 18px rgba(243, 182, 100, 0.6);
+}
+
+/* ------------------------------------------------------------ */
+/* PETUNJUK INTERAKSI GESTUR SWIPE / DRAG                       */
+/* ------------------------------------------------------------ */
+/* Petunjuk visual gestur geser / swipe */
+.wood-carousel-gesture-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 0.3px;
+    opacity: 0.8;
+}
+
+/* Ikon visual gestur swipe */
+.wood-carousel-gesture-hint .material-icons-round {
+    font-size: 16px;
+    color: var(--gold-primary);
+}
+
+/* ------------------------------------------------------------ */
+/* PENYESUAIAN CAROUSEL PADA PERANGKAT BERGERAK (MOBILE)        */
+/* ------------------------------------------------------------ */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian padding katalog pada layar mobile */
+    .wood-species-section {
+        padding: 40px 16px 60px 16px;
+    }
+
+    /* Penyesuaian tata letak header katalog pada mobile */
+    .wood-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Penyesuaian ukuran font judul katalog pada mobile */
+    .wood-title {
+        font-size: 30px;
+    }
+
+    /* Penyesuaian tinggi panggung 3D pada mobile */
+    .wood-carousel-stage {
+        height: 490px;
+    }
+
+    /* Penyesuaian ukuran kartu coverflow pada mobile */
+    .wood-carousel-card {
+        width: 275px;
+        height: 425px;
+        border-radius: 34px;
+    }
+
+    /* Penyesuaian radius dan padding kartu mobile */
+    .wood-card-inner {
+        border-radius: 34px;
+        padding: 18px 16px;
+    }
+
+    /* Penyesuaian jarak teks konten kartu mobile */
+    .wood-card-content {
+        gap: 4px;
+    }
+
+    /* Penyesuaian ukuran teks nama ilmiah pada mobile */
+    .wood-card-latin {
+        font-size: 12px;
+    }
+
+    /* Penyesuaian ukuran font nama kayu pada mobile */
+    .wood-card-name {
+        font-size: 26px;
+    }
+
+    /* Pembatasan baris deskripsi kayu pada mobile */
+    .wood-card-desc {
+        font-size: 11.5px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+        overflow: hidden;
+        margin-top: 2px;
+        min-height: 52px;
+    }
+
+    /* Penyesuaian jarak antar tag kayu pada mobile */
+    .wood-card-tags {
+        margin-top: 6px;
+        gap: 6px;
+    }
+
+    /* Ukuran miniatur tag kayu pada mobile */
+    .wood-mini-tag {
+        padding: 3px 8px;
+        font-size: 10.5px;
+    }
+
+    /* Penyesuaian dimensi tombol panah pada mobile */
+    .carousel-arrow-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Penyesuaian padding pil indikator pada mobile */
+    .carousel-dots-pill {
+        padding: 6px 14px;
+        gap: 6px;
+    }
+}
+
+/* Kontainer pembungkus seksi katalog kayu */
+.wood-section-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(22, 16, 11, 0.52) 0%, rgba(13, 9, 6, 0.7) 100%);
+    border: 1px solid rgba(243, 182, 100, 0.28);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.2),
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(212, 145, 66, 0.1);
+    overflow: hidden;
+    animation: borderGlowPulse 8s ease-in-out infinite;
+    animation-delay: 2.5s;
+}
+
+/* Efek sapuan kilau emas pada kartu katalog */
+.wood-section-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -150%;
+    width: 250%;
+    height: 220%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(255, 230, 180, 0.03) 42%,
+            rgba(255, 245, 215, 0.25) 48%,
+            rgba(243, 182, 100, 0.45) 50%,
+            rgba(255, 245, 215, 0.25) 52%,
+            rgba(255, 230, 180, 0.03) 58%,
+            transparent 65%,
+            transparent 100%);
+    transform: rotate(-18deg);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.85;
+    animation: berkilauSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 3s;
+}
+
+/* Aksen kedipan bintang berkilau pada kartu katalog */
+.wood-section-card::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: 40px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px 3px rgba(243, 182, 100, 0.95),
+        0 0 22px 6px rgba(212, 145, 66, 0.65);
+    pointer-events: none;
+    z-index: 2;
+    animation: sparkleTwinkle 4.5s ease-in-out infinite;
+    animation-delay: 2.5s;
+}
+
+/* Penyesuaian responsif kartu katalog seksi kayu pada mobile */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian padding kartu katalog pada mobile */
+    .wood-section-card {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+}
+
+/* ------------------------------------------------------------ */
+/* EFEK ANIMASI KILAU, CAHAYA BORDER, & KEDIPAN BINTANG         */
+/* ------------------------------------------------------------ */
+
+/* Animasi sapuan cahaya kilau diagonal */
+@keyframes berkilauSweep {
+    0% {
+        transform: translateX(-120%) rotate(-18deg);
+    }
+
+    30%,
+    100% {
+        transform: translateX(160%) rotate(-18deg);
+    }
+}
+
+/* Animasi denyut pendaran batas kartu kaca */
+@keyframes borderGlowPulse {
+
+    0%,
+    100% {
+        border-color: rgba(243, 182, 100, 0.22);
+        box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.18),
+            0 15px 40px rgba(0, 0, 0, 0.5),
+            0 0 20px rgba(243, 182, 100, 0.05);
+    }
+
+    50% {
+        border-color: rgba(243, 182, 100, 0.58);
+        box-shadow: inset 0 1px 2px rgba(255, 245, 215, 0.32),
+            0 22px 50px rgba(0, 0, 0, 0.6),
+            0 0 35px rgba(243, 182, 100, 0.22);
+    }
+}
+
+/* Animasi perpindahan gradasi teks emas */
+@keyframes goldTextShimmer {
+
+    0%,
+    15% {
+        background-position: 0% 50%;
+    }
+
+    50%,
+    65% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animasi kedipan dan rotasi aksen bintang */
+@keyframes sparkleTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(0.6) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: scale(1.35) rotate(45deg);
+    }
+}
+
+/* ============================================================ */
+/* 5. KONSOL IDENTIFIKASI UMUR KAYU                             */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* STRUKTUR PEMBUNGKUS KONSOL & KARTU KACA UTAMA                */
+/* ------------------------------------------------------------ */
+/* Kontainer pembungkus utama seksi konsol identifikasi */
+.console-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 80px 100px 80px;
+    scroll-margin-top: 100px;
+}
+
+/* Kartu kaca utama panel konsol identifikasi */
+.console-main-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(22, 16, 11, 0.52) 0%, rgba(13, 9, 6, 0.7) 100%);
+    border: 1px solid rgba(243, 182, 100, 0.28);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.2),
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(212, 145, 66, 0.1);
+    overflow: hidden;
+    animation: borderGlowPulse 8s ease-in-out infinite;
+    animation-delay: 5s;
+}
+
+/* Efek sapuan kilau emas pada konsol utama */
+.console-main-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -150%;
+    width: 250%;
+    height: 220%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(255, 230, 180, 0.03) 42%,
+            rgba(255, 245, 215, 0.25) 48%,
+            rgba(243, 182, 100, 0.45) 50%,
+            rgba(255, 245, 215, 0.25) 52%,
+            rgba(255, 230, 180, 0.03) 58%,
+            transparent 65%,
+            transparent 100%);
+    transform: rotate(-18deg);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.85;
+    animation: berkilauSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 5.5s;
+}
+
+/* Aksen kedipan bintang berkilau pada konsol utama */
+.console-main-card::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: 40px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px 3px rgba(243, 182, 100, 0.95),
+        0 0 22px 6px rgba(212, 145, 66, 0.65);
+    pointer-events: none;
+    z-index: 2;
+    animation: sparkleTwinkle 4.5s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+/* ------------------------------------------------------------ */
+/* HEADER KONSOL IDENTIFIKASI (IKON, JUDUL, & BADGE MODEL)      */
+/* ------------------------------------------------------------ */
+/* Blok header konsol identifikasi umur kayu */
+.console-header-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+    border-bottom: 1px solid rgba(212, 145, 66, 0.15);
+    padding-bottom: 20px;
+}
+
+/* Baris atas header konsol */
+.console-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+}
+
+/* Kelompok elemen sebelah kiri header konsol */
+.console-header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Tipografi judul utama konsol identifikasi */
+.console-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    display: inline-block;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Subjudul monospace parameter model AI */
+.console-subtitle {
+    font-size: 14px;
+    font-family: monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------ */
+/* TATA LETAK GRID KONSOL (KOLOM KONTROL & VISUALISASI PCD)     */
+/* ------------------------------------------------------------ */
+/* Grid dua kolom konsol (kontrol masukan & visualisasi PCD) */
+.console-grid-wrapper {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ------------------------------------------------------------ */
+/* PANEL A: KONTROL MASUKAN CITRA & PILIHAN JENIS KAYU          */
+/* ------------------------------------------------------------ */
+/* Kartu panel A kontrol masukan citra */
+.control-card {
+    position: relative;
+    background: rgba(22, 16, 12, 0.45);
+    border: 1px solid rgba(212, 145, 66, 0.2);
+    border-radius: 24px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek sorotan hover kartu panel kontrol masukan */
+.control-card:hover {
+    border-color: rgba(243, 182, 100, 0.4);
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(243, 182, 100, 0.1);
+}
+
+/* Penyesuaian responsif konsol utama pada layar mobile */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian ruang padding konsol utama pada mobile */
+    .console-main-card {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    /* Tata letak vertikal header konsol pada mobile */
+    .console-header-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* Penyesuaian jarak elemen atas header pada mobile */
+    .console-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Penyesuaian ukuran font judul konsol pada mobile */
+    .console-title {
+        font-size: 30px;
+    }
+}
+
+/* Header internal kartu kontrol masukan */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: monospace;
+}
+
+/* Judul sub-panel berhuruf kapital emas */
+.card-title-sub {
+    color: var(--gold-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Lencana penanda nomor langkah pada kartu kontrol */
+.card-badge {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Area unggah citra (dropzone) interaktif */
+.upload-dropzone {
+    border: 2px dashed rgba(212, 145, 66, 0.25);
+    border-radius: 20px;
+    padding: 30px 16px;
+    text-align: center;
+    background: rgba(18, 14, 11, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek sorotan hover area unggah citra */
+.upload-dropzone:hover {
+    border-color: var(--gold-primary);
+    background: rgba(212, 145, 66, 0.05);
+}
+
+/* Tampilan area unggah setelah berkas citra dipilih */
+.upload-dropzone.has-file {
+    padding: 14px;
+    border-style: solid;
+    border-color: rgba(243, 182, 100, 0.5);
+    background: rgba(30, 20, 14, 0.7);
+}
+
+/* Lingkaran ikon awan unggah pada dropzone */
+.upload-icon-circle {
+    width: 44px;
+    height: 44px;
+    background: rgba(212, 145, 66, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px auto;
+    color: var(--gold-primary);
+}
+
+/* Teks judul instruksi seret atau klik berkas */
+.upload-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+/* Keterangan batas ukuran dan format citra yang didukung */
+.upload-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Wadah pratinjau citra yang berhasil diunggah */
+.dropzone-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Bingkai pembatas pratinjau citra kayu */
+.preview-img-container {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    overflow: hidden;
+    background: transparent;
+    border: 1px solid rgba(212, 145, 66, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px auto;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Gambar pratinjau spesimen kayu yang diunggah */
+.preview-img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+    border-radius: 14px;
+}
+
+/* Lapisan tombol ganti citra saat pratinjau disorot */
+.preview-overlay-btn {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 10, 8, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--gold-primary);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* Menampilkan tombol ganti citra saat dropzone disorot */
+.upload-dropzone:hover .preview-overlay-btn {
+    opacity: 1;
+}
+
+/* Teks nama berkas citra yang diunggah */
+.preview-file-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-primary);
+    margin-bottom: 2px;
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Teks ukuran berkas citra dalam format KB/MB */
+.preview-file-size {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+/* Grup pemilihan spesimen jenis kayu */
+.wood-selection-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Label monospace petunjuk pemilihan jenis kayu */
+.selection-label {
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+}
+
+/* Pembungkus pil-pil pilihan jenis kayu */
+.wood-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Tombol pil jenis kayu individual */
+.wood-pill {
+    background: rgba(45, 32, 22, 0.4);
+    border: 1px solid rgba(212, 145, 66, 0.2);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Gaya tombol pil jenis kayu yang sedang dipilih */
+.wood-pill.active {
+    background: var(--gold-primary);
+    color: #120e0b;
+    font-weight: 600;
+    border-color: var(--gold-primary);
+}
+
+/* Efek hover tombol pil saat dapat dipilih */
+.wood-pill:hover:not(:disabled) {
+    background: var(--gold-primary);
+    color: #120e0b;
+    font-weight: 600;
+    border-color: var(--gold-primary);
+}
+
+/* Penonaktifan pilihan pil saat proses berlangsung */
+.wood-pill:disabled,
+.wood-pills.disabled .wood-pill {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+/* Penanda pil aktif saat pilihan terkunci */
+.wood-pills.disabled .wood-pill.active {
+    opacity: 1;
+    cursor: not-allowed;
+    background: var(--gold-primary);
+    color: #120e0b;
+    box-shadow: 0 0 10px rgba(243, 182, 100, 0.3);
+}
+
+/* Tombol aksi pemrosesan identifikasi citra kayu */
+.btn-process-gold {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    color: #120e0b;
+    border: none;
+    padding: 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(212, 145, 66, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek melayang tombol pemrosesan saat disorot */
+.btn-process-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(212, 145, 66, 0.35);
+}
+
+/* ============================================================ */
+/* PANEL C: KARTU ESTIMASI HASIL IDENTIFIKASI UMUR KAYU         */
+/* ------------------------------------------------------------ */
+/* Kartu utama panel C hasil estimasi umur kayu */
+.result-section-card {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 8px;
+    background: linear-gradient(145deg, rgba(22, 16, 12, 0.78) 0%, rgba(13, 9, 6, 0.92) 100%);
+    border: 1px solid rgba(243, 182, 100, 0.35);
+    border-radius: 28px;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-shadow: inset 0 1px 2px rgba(255, 235, 195, 0.2),
+        0 24px 50px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(212, 145, 66, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+    animation: borderGlowPulse 8s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+/* Efek sapuan kilau emas pada kartu hasil */
+.result-section-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -150%;
+    width: 250%;
+    height: 220%;
+    background: linear-gradient(115deg,
+            transparent 0%,
+            transparent 40%,
+            rgba(255, 245, 215, 0.12) 48%,
+            rgba(243, 182, 100, 0.3) 50%,
+            rgba(255, 245, 215, 0.12) 52%,
+            transparent 60%,
+            transparent 100%);
+    transform: rotate(-18deg);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.7;
+    animation: berkilauSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: 1s;
+}
+
+/* Efek sorotan hover kartu panel hasil */
+.result-section-card:hover {
+    border-color: rgba(243, 182, 100, 0.55);
+    box-shadow: inset 0 1px 2px rgba(255, 245, 215, 0.3),
+        0 28px 60px rgba(0, 0, 0, 0.7),
+        0 0 45px rgba(243, 182, 100, 0.2);
+}
+
+/* Header kartu hasil estimasi */
+.result-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 145, 66, 0.2);
+    padding-bottom: 22px;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Kelompok elemen sebelah kiri header hasil */
+.result-header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Lingkaran logo ikonik emas pada judul seksi & hasil */
+.section-title-logo,
+.result-title-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f3b664 0%, #c67d2e 100%);
+    box-shadow: 0 4px 18px rgba(212, 145, 66, 0.45),
+        inset 0 1px 2px rgba(255, 240, 210, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #120e0b;
+    border: 1px solid rgba(255, 235, 195, 0.4);
+    flex-shrink: 0;
+}
+
+/* Ikon simbol di dalam lingkaran logo judul */
+.section-title-logo .material-icons-round,
+.result-title-logo .material-icons-round {
+    font-size: 28px;
+}
+
+/* Tipografi judul kartu hasil estimasi */
+.result-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 0;
+    line-height: 1.2;
+    display: inline-block;
+}
+
+/* Kelompok elemen sebelah kanan header hasil */
+.result-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+/* Lencana status hijau proses selesai */
+.result-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.8px;
+}
+
+/* Titik hijau berkedip penanda status aktif */
+.status-dot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: pulseGreenDot 2s infinite ease-in-out;
+}
+
+/* Animasi denyut titik status hijau */
+@keyframes pulseGreenDot {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 0.6;
+    }
+}
+
+/* Tata letak hasil estimasi */
+.result-card-body-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+}
+
+/* Kotak utama estimasi umur */
+.result-col-primary {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Kotak penampil angka hasil umur kayu */
+.result-main-box {
+    background: linear-gradient(145deg, rgba(45, 32, 22, 0.65) 0%, rgba(26, 18, 13, 0.88) 100%);
+    border: 1px solid rgba(212, 145, 66, 0.28);
+    border-radius: 20px;
+    padding: 30px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.12),
+        0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Garis aksen gradasi emas di bagian atas kotak umur */
+.result-main-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+/* Label monospace penanda estimasi umur */
+.result-badge-label {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+/* Baris penampil angka dan satuan umur */
+.result-age-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0 6px 0;
+}
+
+/* Angka estimasi umur berukuran besar dengan gradasi emas */
+.result-age-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    color: #f3b664;
+    background: linear-gradient(135deg, #fff5e6 0%, #f3b664 50%, #c67d2e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 16px rgba(212, 145, 66, 0.4));
+    display: inline-block;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* Satuan estimasi umur kayu (tahun) */
+.result-age-unit {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 0.5px;
+}
+
+/* Keterangan teks hasil identifikasi */
+.result-status-text {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* Kolom kanan wadah metrik parameter kayu */
+.result-col-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Grid metrik detail analisis */
+.result-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    height: 100%;
+}
+
+/* Kartu metrik individual (tingkat keyakinan, luas lingkar, dll.) */
+.metric-card {
+    background: rgba(22, 16, 12, 0.55);
+    border: 1px solid rgba(212, 145, 66, 0.2);
+    border-radius: 18px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: all 0.25s ease;
+}
+
+/* Efek melayang kartu metrik saat disorot */
+.metric-card:hover {
+    border-color: rgba(243, 182, 100, 0.4);
+    background: rgba(30, 22, 16, 0.65);
+    transform: translateY(-2px);
+}
+
+/* Variasi kartu metrik membentang selebar 2 kolom */
+.metric-card-full {
+    grid-column: span 2;
+}
+
+/* Kotak ikon fitur pada kartu metrik */
+.metric-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(212, 145, 66, 0.12);
+    color: var(--gold-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 1px solid rgba(212, 145, 66, 0.22);
+}
+
+/* Pembungkus teks label dan nilai metrik */
+.metric-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+/* Label nama parameter metrik analisis */
+.metric-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: monospace;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Nilai hasil perhitungan metrik analisis */
+.metric-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Penekanan warna emas pada nilai metrik */
+.metric-value.text-gold {
+    color: var(--gold-primary);
+}
+
+/* Nilai stempel waktu analisis berfont monospace */
+.metric-value.detail-timestamp {
+    font-size: 13px;
+    font-family: monospace;
+    color: var(--gold-primary);
+}
+
+/* ============================================================ */
+/* BANNER KESIMPULAN ANALISIS DENDROKRONOLOGI (FULL WIDTH)       */
+/* ============================================================ */
+.result-summary-banner {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(45, 32, 22, 0.72) 0%, rgba(24, 18, 13, 0.88) 100%);
+    border: 1px solid rgba(212, 145, 66, 0.28);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.1),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.result-summary-banner:hover {
+    border-color: rgba(212, 145, 66, 0.45);
+    box-shadow: inset 0 1px 2px rgba(255, 235, 195, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+/* Garis aksen vertikal gradasi emas di tepi kiri */
+.result-summary-banner::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--gold-primary), var(--gold-dark));
+}
+
+/* Wadah ikon kesimpulan ilmiah */
+.summary-banner-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(212, 145, 66, 0.12);
+    border: 1px solid rgba(212, 145, 66, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.summary-banner-icon span {
+    font-size: 26px;
+    color: var(--gold-primary);
+}
+
+/* Konten teks kesimpulan */
+.summary-banner-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-banner-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-badge-tag {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.summary-banner-text {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--gold-text);
+    letter-spacing: 0.15px;
+    margin: 0;
+}
+
+.summary-banner-text strong {
+    color: var(--gold-primary);
+    font-weight: 700;
+}
+
+/* Penyesuaian responsif hasil analisis */
+@media screen and (max-width: 992px) {
+    /* Penyesuaian padding kartu hasil pada layar tablet */
+    .result-section-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    /* Tata letak vertikal header hasil pada tablet */
+    .result-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    /* Ukuran font judul kartu hasil pada tablet */
+    .result-card-title {
+        font-size: 30px;
+    }
+
+    /* Penyesuaian posisi status pill pada tablet */
+    .result-header-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    /* Tata letak satu kolom tubuh kartu hasil pada tablet */
+    .result-card-body-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Penyesuaian tata letak banner kesimpulan pada tablet/mobile */
+    .result-summary-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+        gap: 14px;
+    }
+
+    .summary-banner-text {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+/* Penyesuaian responsif kartu hasil pada layar smartphone kecil */
+@media screen and (max-width: 600px) {
+    /* Penyesuaian ukuran font judul pada layar mobile kecil */
+    .wood-title,
+    .console-title,
+    .result-card-title {
+        font-size: 24px;
+    }
+
+    /* Ukuran lingkaran logo judul pada layar mobile */
+    .section-title-logo,
+    .result-title-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Ukuran ikon di dalam logo judul pada mobile */
+    .section-title-logo .material-icons-round,
+    .result-title-logo .material-icons-round {
+        font-size: 22px;
+    }
+
+    /* Tata letak satu kolom untuk grid metrik pada mobile */
+    .result-metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Penyesuaian bentangan kolom kartu metrik pada mobile */
+    .metric-card-full {
+        grid-column: span 1;
+    }
+}
+
+/* ------------------------------------------------------------ */
+/* PANEL B: VISUALISASI 8 TAHAPAN PENGOLAHAN CITRA DIGITAL      */
+/* ------------------------------------------------------------ */
+/* Kartu wadah visualisasi 8 tahapan pengolahan citra */
+.process-card-container {
+    position: relative;
+    background: rgba(22, 16, 12, 0.45);
+    border: 1px solid rgba(212, 145, 66, 0.2);
+    border-radius: 24px;
+    padding: 32px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek sorotan hover kartu panel tahapan PCD */
+.process-card-container:hover {
+    border-color: rgba(243, 182, 100, 0.4);
+    box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(243, 182, 100, 0.1);
+}
+
+/* Baris header panel tahapan pengolahan citra */
+.process-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-family: monospace;
+}
+
+/* Judul sub-panel tahapan pengolahan citra digital */
+.process-title {
+    color: var(--gold-primary);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+/* Penghitung progres tahapan PCD (1-8) */
+.process-counter {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Grid 4 kolom penampil 8 kartu langkah PCD */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Kartu langkah pemrosesan citra individual */
+.step-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Kotak rasio 1:1 bingkai pratinjau citra tahapan */
+.step-preview-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: rgba(45, 32, 22, 0.5);
+    border: 1px solid rgba(212, 145, 66, 0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gambar hasil pengolahan citra tahapan terkait */
+.step-img-result {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 6px;
+    display: none;
+    z-index: 5;
+    background: rgba(18, 12, 8, 0.95);
+    border-radius: 18px;
+}
+
+/* Kode identifikasi langkah pemrosesan (STEP 1 - STEP 8) */
+.step-code {
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--gold-primary);
+    opacity: 0.9;
+}
+
+/* Label keterangan nama tahapan pengolahan citra */
+.step-label {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ------------------------------------------------------------ */
+/* PENYESUAIAN RESPONSIF KONSOL PADA LAYAR TABLET & MOBILE      */
+/* ------------------------------------------------------------ */
+@media screen and (max-width: 1100px) {
+    /* Menumpuk grid konsol menjadi 1 kolom vertikal */
+    .console-grid-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Penyesuaian responsif konsol dan grid PCD pada mobile */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian ruang padding konsol pada layar mobile */
+    .console-section {
+        padding: 20px 16px 40px 16px;
+    }
+
+    /* Mengubah susunan grid tahapan PCD menjadi 2 kolom */
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================================ */
+/* 6. FOOTER HALAMAN & INFORMASI HAK CIPTA                      */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* STRUKTUR FOOTER, INFORMASI HAK CIPTA, & TAUTAN KONTAK        */
+/* ------------------------------------------------------------ */
+/* Kontainer utama footer penutup halaman */
+.site-footer {
+    width: 100%;
+    background: #0f0b08;
+    border-top: 1px solid rgba(212, 145, 66, 0.2);
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+/* Pembungkus lebar maksimal konten footer */
+.footer-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Paragraf informasi hak cipta (copyright) */
+.footer-left p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted, #a09080);
+}
+
+/* Kelompok elemen sebelah kanan footer (kontak pengembang) */
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Label teks kontak pengembang sistem */
+.footer-label {
+    font-size: 14px;
+    color: var(--text-muted, #a09080);
+    font-weight: 500;
+}
+
+/* Tautan email interaktif pengembang */
+.footer-email-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-gold, #d49142);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+}
+
+/* Efek sorotan hover tautan email footer */
+.footer-email-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Ikon simbol amplop email */
+.email-icon {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ------------------------------------------------------------ */
+/* PENYESUAIAN RESPONSIF FOOTER PADA LAYAR MOBILE               */
+/* ------------------------------------------------------------ */
+@media screen and (max-width: 768px) {
+    /* Penyesuaian tata letak footer vertikal pada mobile */
+    .footer-container {
+        padding: 0 20px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+/* Tampilan area unggah saat berkas ditarik di atasnya (dragover) */
+.upload-dropzone.dragover {
+    border-color: var(--gold-primary) !important;
+    background: rgba(212, 145, 66, 0.12) !important;
+    transform: scale(1.02);
+}
+
+/* Tampilan area unggah saat berkas citra telah terpasang */
+.upload-dropzone.has-file {
+    border-color: var(--gold-primary);
+    background: rgba(212, 145, 66, 0.08);
+}
+
+/* ============================================================ */
+/* 7. MODAL DIALOG (VALIDASI FORMAT BERKAS & PERINGATAN)        */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* STRUKTUR OVERLAY, KARTU DIALOG, & TOMBOL AKSI MODAL          */
+/* ------------------------------------------------------------ */
+/* Lapisan overlay latar belakang gelap dialog modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 7, 5, 0.82);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keadaan aktif overlay modal saat dialog ditampilkan */
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Kartu kotak dialog modal peringatan format berkas */
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(160deg, rgba(30, 22, 16, 0.98) 0%, rgba(18, 13, 10, 0.98) 100%);
+    border: 1px solid rgba(243, 182, 100, 0.35);
+    border-radius: 24px;
+    padding: 36px 30px 28px 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 145, 66, 0.12);
+    transform: scale(0.88) translateY(20px);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Efek animasi timbul kartu modal saat berstatus aktif */
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+/* Tombol bulat silang untuk menutup dialog modal */
+.modal-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 145, 66, 0.2);
+    border-radius: 50%;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+/* Efek rotasi dan sorotan saat tombol tutup disorot */
+.modal-close-btn:hover {
+    background: rgba(212, 145, 66, 0.2);
+    color: var(--gold-primary);
+    border-color: var(--gold-primary);
+    transform: rotate(90deg);
+}
+
+/* Ukuran ikon silang pada tombol tutup modal */
+.modal-close-btn span {
+    font-size: 18px;
+}
+
+/* Wadah ikon peringatan di bagian atas modal */
+.modal-icon-wrapper {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px auto;
+}
+
+/* Efek pendaran cahaya radial di belakang ikon modal */
+.modal-icon-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 182, 100, 0.4) 0%, transparent 70%);
+    filter: blur(8px);
+}
+
+/* Lingkaran pembungkus ikon peringatan modal */
+.modal-icon-circle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(243, 182, 100, 0.18) 0%, rgba(212, 145, 66, 0.06) 100%);
+    border: 1.5px solid rgba(243, 182, 100, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-primary);
+}
+
+/* Ukuran simbol peringatan di dalam lingkaran modal */
+.modal-icon-circle span {
+    font-size: 34px;
+}
+
+/* Judul peringatan dialog modal */
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+}
+
+/* Paragraf pesan penjelasan kesalahan format atau ukuran */
+.modal-message {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Penekanan teks kata kunci pada pesan modal */
+.modal-message strong {
+    color: var(--gold-primary);
+    font-weight: 600;
+}
+
+/* Lencana informasi daftar format berkas yang didukung */
+.modal-info-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(212, 145, 66, 0.08);
+    border: 1px dashed rgba(212, 145, 66, 0.3);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--gold-text);
+    margin-bottom: 24px;
+}
+
+/* Ukuran ikon info pada lencana modal */
+.modal-info-badge span.material-icons-round {
+    font-size: 16px;
+}
+
+/* Wadah tombol aksi pada bagian bawah modal */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* Tombol konfirmasi 'Mengerti' pada dialog modal */
+.btn-modal-action {
+    width: 100%;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    color: #120e0b;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(212, 145, 66, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek melayang tombol aksi modal saat disorot */
+.btn-modal-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(212, 145, 66, 0.45);
+}
+
+/* Animasi putaran 360 derajat untuk indikator pemuatan */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================================ */
+/* 8. ANIMASI KEYFRAMES & EFEK PENGETIKAN DINAMIS               */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* EFEK PEMUNCULAN ELEMEN GULIR (SCROLL REVEAL)                 */
+/* ------------------------------------------------------------ */
+/* Elemen konten tersembunyi sebelum digulir */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: opacity, transform;
+}
+
+/* Animasi pemunculan elemen saat digulir ke area pandang */
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ------------------------------------------------------------ */
+/* EFEK PENGETIKAN TEKS OTOMATIS & KURSOR BERKEDIP (TYPEWRITER) */
+/* ------------------------------------------------------------ */
+/* Pembungkus teks pengetikan otomatis dinamis */
+.typewriter-text {
+    position: relative;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Penyesuaian tampilan blok untuk paragraf typewriter */
+p.typewriter-text {
+    display: block;
+}
+
+/* Penyesuaian tampilan deskripsi kartu kayu agar line clamp dan tinggi stabil saat pengetikan */
+.wood-card-desc.typewriter-text {
+    display: -webkit-box !important;
+    min-height: 60px;
+}
+
+/* Penyesuaian tampilan inline-flex untuk tautan navigasi typewriter */
+.nav-link.typewriter-text {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+/* Kursor pengetikan vertikal emas berkedip */
+.typewriter-cursor {
+    display: inline-block;
+    color: #f3b664 !important;
+    font-weight: 700;
+    margin-left: 2px;
+    animation: typewriterBlink 0.8s infinite;
+    vertical-align: baseline;
+    -webkit-text-fill-color: #f3b664 !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    background: none !important;
+    text-shadow: 0 0 10px rgba(243, 182, 100, 0.7);
+}
+
+/* Keadaan kursor berkedip lambat setelah pengetikan selesai */
+.typewriter-cursor.finished {
+    animation: typewriterBlinkSoft 1.5s infinite;
+    opacity: 0.75;
+}
+
+/* Untuk metrik hasil & lencana kecil, kursor disembunyikan setelah selesai mengetik agar tampilan bersih */
+.metric-value .typewriter-cursor.finished,
+.result-status-pill .typewriter-cursor.finished,
+.result-badge-label .typewriter-cursor.finished,
+.summary-badge-tag .typewriter-cursor.finished,
+.wood-card-desc .typewriter-cursor.finished {
+    display: none !important;
+}
+
+/* Animasi kedipan kursor teks typewriter standar */
+@keyframes typewriterBlink {
+
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Animasi kedipan kursor teks lembut setelah selesai */
+@keyframes typewriterBlinkSoft {
+
+    0%,
+    100% {
+        opacity: 0.75;
+    }
+
+    50% {
+        opacity: 0.15;
+    }
+}
+
+/* ============================================================ */
+/* 9. VIDEO LATAR BELAKANG AMBIEN & OVERLAY VIGNETTE            */
+/* ============================================================ */
+/* ------------------------------------------------------------ */
+/* PEMUTAR VIDEO AMBIEN LATAR & LAPISAN GRADASI VIGNETTE        */
+/* ------------------------------------------------------------ */
+/* Wadah tetap di belakang layar penampung video ambien */
+.video-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Elemen video latar belakang ambien kontinu */
+.bg-video,
+#scrollVideo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+}
+
+/* Tingkat opasitas video latar belakang saat aktif memutar */
+.bg-video.active,
+#scrollVideo.active {
+    opacity: 0.5;
+}
+
+/* Lapisan gradasi gelap vignette pengurang silau video */
+.video-overlay-vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(18, 14, 11, 0.25) 0%, rgba(18, 14, 11, 0.85) 100%);
+}
+
+/* ============================================================ */
+/* ANIMASI KATA BLUR REVEAL (BURAM KE TAJAM)                    */
+/* ============================================================ */
+.word-reveal {
+    display: inline;
+    opacity: 0;
+    animation: wordSoftFade 0.65s ease-out forwards;
+    will-change: opacity;
+}
+
+@keyframes wordSoftFade {
+    to {
+        opacity: 1;
+    }
+}
