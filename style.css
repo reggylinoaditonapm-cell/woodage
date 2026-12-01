@@ -2170,27 +2170,51 @@ body {
 
     /* Penyesuaian ruang padding konsol pada layar mobile */
     .console-section {
-        min-height: auto !important;
+        min-height: 0 !important;
         height: auto !important;
-        padding: 20px 16px 24px 16px;
+        padding: 16px 16px 8px 16px !important;
+        scroll-margin-top: 90px;
+    }
+
+    .console-main-card {
+        padding-bottom: 12px !important;
+    }
+
+    .console-main-card,
+    .console-grid-wrapper,
+    .result-section-card,
+    .result-card-body-grid,
+    .result-summary-banner {
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    .console-section .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     .result-section-card {
         margin-bottom: 0 !important;
+        padding-bottom: 12px !important;
     }
 
     /* Pastikan kotak tahapan PCD tidak memotong judul pada mobile */
     .process-card-container {
-        height: auto;
-        overflow: visible;
-        padding: 20px 16px;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding: 24px 16px 20px 16px !important;
+        scroll-margin-top: 90px;
     }
 
     .process-header {
         flex-wrap: wrap;
         gap: 8px;
-        height: auto;
-        overflow: visible;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin-bottom: 16px !important;
     }
 
     .process-title {
@@ -2244,9 +2268,41 @@ body {
 }
 
 /* Paragraf informasi hak cipta (copyright) */
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-uwks {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-uwks-logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.footer-uwks-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-muted, #a09080);
+}
+
+.footer-uwks-text span:first-child {
+    color: var(--accent-gold, #d49142);
+    font-weight: 600;
+}
+
 .footer-left p {
     margin: 0;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-muted, #a09080);
 }
 
@@ -2302,6 +2358,16 @@ body {
         flex-direction: column;
         gap: 12px;
         text-align: center;
+    }
+
+    .footer-left {
+        align-items: center;
+    }
+
+    .footer-uwks {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
     }
 
     .footer-right {
