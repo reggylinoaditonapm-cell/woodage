@@ -222,6 +222,7 @@ body {
 
 /* Penyesuaian tata letak menu perangkat bergerak */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian bantalan wrapper navbar pada layar mobile */
     .navbar-wrapper {
         padding: 12px 16px 10px 16px;
@@ -434,6 +435,7 @@ body {
 /* PENYESUAIAN RESPONSISF HERO PADA LAYAR MOBILE                */
 /* ------------------------------------------------------------ */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian ruang padding hero pada layar mobile */
     .hero-section {
         padding: 40px 20px 60px 20px;
@@ -863,6 +865,7 @@ body {
 /* PENYESUAIAN CAROUSEL PADA PERANGKAT BERGERAK (MOBILE)        */
 /* ------------------------------------------------------------ */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian padding katalog pada layar mobile */
     .wood-species-section {
         padding: 40px 16px 60px 16px;
@@ -1012,6 +1015,7 @@ body {
 
 /* Penyesuaian responsif kartu katalog seksi kayu pada mobile */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian padding kartu katalog pada mobile */
     .wood-section-card {
         padding: 24px 18px;
@@ -1250,6 +1254,7 @@ body {
 
 /* Penyesuaian responsif konsol utama pada layar mobile */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian ruang padding konsol utama pada mobile */
     .console-main-card {
         padding: 24px 18px;
@@ -1960,6 +1965,7 @@ body {
 
 /* Penyesuaian responsif hasil analisis */
 @media screen and (max-width: 992px) {
+
     /* Penyesuaian padding kartu hasil pada layar tablet */
     .result-section-card {
         padding: 24px 20px;
@@ -2006,6 +2012,7 @@ body {
 
 /* Penyesuaian responsif kartu hasil pada layar smartphone kecil */
 @media screen and (max-width: 600px) {
+
     /* Penyesuaian ukuran font judul pada layar mobile kecil */
     .wood-title,
     .console-title,
@@ -2151,6 +2158,7 @@ body {
 /* PENYESUAIAN RESPONSIF KONSOL PADA LAYAR TABLET & MOBILE      */
 /* ------------------------------------------------------------ */
 @media screen and (max-width: 1100px) {
+
     /* Menumpuk grid konsol menjadi 1 kolom vertikal */
     .console-grid-wrapper {
         grid-template-columns: 1fr;
@@ -2159,9 +2167,47 @@ body {
 
 /* Penyesuaian responsif konsol dan grid PCD pada mobile */
 @media screen and (max-width: 768px) {
+
     /* Penyesuaian ruang padding konsol pada layar mobile */
     .console-section {
-        padding: 20px 16px 40px 16px;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 20px 16px 24px 16px;
+    }
+
+    .result-section-card {
+        margin-bottom: 0 !important;
+    }
+
+    /* Pastikan kotak tahapan PCD tidak memotong judul pada mobile */
+    .process-card-container {
+        height: auto;
+        overflow: visible;
+        padding: 20px 16px;
+    }
+
+    .process-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        height: auto;
+        overflow: visible;
+    }
+
+    .process-title {
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    .step-card {
+        height: auto;
+        overflow: visible;
+    }
+
+    .step-label {
+        white-space: normal;
+        overflow: visible;
+        line-height: 1.3;
     }
 
     /* Mengubah susunan grid tahapan PCD menjadi 2 kolom */
@@ -2246,12 +2292,25 @@ body {
 /* PENYESUAIAN RESPONSIF FOOTER PADA LAYAR MOBILE               */
 /* ------------------------------------------------------------ */
 @media screen and (max-width: 768px) {
+    .site-footer {
+        margin-top: 24px;
+    }
+
     /* Penyesuaian tata letak footer vertikal pada mobile */
     .footer-container {
         padding: 0 20px;
         flex-direction: column;
         gap: 12px;
         text-align: center;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-label {
+        white-space: nowrap;
     }
 }
 
