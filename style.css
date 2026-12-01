@@ -2177,16 +2177,62 @@ body {
     }
 
     .console-main-card {
+        padding-top: 24px !important;
         padding-bottom: 12px !important;
+    }
+
+    .console-main-card::before,
+    .result-section-card::before {
+        display: none !important;
+    }
+
+    body {
+        overflow-x: clip !important;
     }
 
     .console-main-card,
     .console-grid-wrapper,
+    .control-card,
+    .upload-dropzone,
+    .dropzone-preview,
     .result-section-card,
     .result-card-body-grid,
     .result-summary-banner {
         min-height: 0 !important;
         height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .console-grid-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        gap: 20px !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+        position: relative !important;
+        top: auto !important;
+        transform: none !important;
+        margin-top: 0 !important;
+    }
+
+    .control-card {
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        padding-top: 24px !important;
+        position: relative !important;
+        top: auto !important;
+        transform: none !important;
+        margin-top: 0 !important;
+    }
+
+    .dropzone-preview {
+        position: relative !important;
+        top: auto !important;
+        transform: none !important;
+        margin-top: 0 !important;
     }
 
     .console-section .scroll-reveal {
@@ -2348,8 +2394,12 @@ body {
 /* PENYESUAIAN RESPONSIF FOOTER PADA LAYAR MOBILE               */
 /* ------------------------------------------------------------ */
 @media screen and (max-width: 768px) {
-    .site-footer {
-        margin-top: 24px;
+
+    .site-footer,
+    .site-footer.scroll-reveal {
+        margin-top: 16px !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     /* Penyesuaian tata letak footer vertikal pada mobile */
