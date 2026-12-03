@@ -3,4 +3,4 @@
 __pycache__/
 *.pyc
 *.bat
-wood_age.db
+*.db

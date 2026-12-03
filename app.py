@@ -13,7 +13,7 @@ app = Flask(__name__)
 CORS(app)
 
 # Path absolut database SQLite agar aman saat dijalankan melalui WSGI di PythonAnywhere
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wood_age.db')
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hasil_identifikasi.db')
 
 # Fungsi inisialisasi tabel database SQLite jika belum ada
 def init_db():
@@ -254,7 +254,7 @@ def process_wood_image(image_input, jenis_kayu):
     _, sobel_bin = cv2.threshold(sobel_8u, otsu_th, 255, cv2.THRESH_BINARY)
     sobel_bin = cv2.bitwise_and(sobel_bin, sobel_bin, mask=mask_inner)
 
-    # Tahap 8: Pemindaian Multi-Sudut (12-Angle Radial Multi-Scanning) & Agregasi Nilai Median
+    # Tahap 8: Pemindaian Garis Radial (Line Scanning) & Agregasi Nilai Median
     # Memindai 12 sudut radial (tiap 30 derajat) memancar dari empulur pusat (cX, cY) ke batas kulit kayu terluar
     NUM_ANGLES = 12
     angles_deg = [i * (360 // NUM_ANGLES) for i in range(NUM_ANGLES)]  # [0, 30, 60, ..., 330]
@@ -334,7 +334,7 @@ def process_wood_image(image_input, jenis_kayu):
     cv2.line(img_scan, (cX - 6, cY), (cX + 6, cY), (0, 215, 255), 1)
     cv2.line(img_scan, (cX, cY - 6), (cX, cY + 6), (0, 215, 255), 1)
 
-    print(f"[Multi-Scanning 12 Sudut] Nilai deteksi per sudut: {angles_rings_count} | Median Umur: {estimasi_umur} tahun")
+    print(f"[Line Scanning 12 Sudut] Nilai deteksi per sudut: {angles_rings_count} | Median Umur: {estimasi_umur} tahun")
 
     # Format visualisasi hasil ke Base64
     steps = {
